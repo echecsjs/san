@@ -129,6 +129,7 @@ function parse(
 ): Move | null;
 function parse(
   san: string,
+  // eslint-disable-next-line unicorn/prefer-options-parameter -- implements the public parse() overloads
   positionOrOptions?: ParseOptions | Position,
   options?: ParseOptions,
 ): Move | SAN | null {
@@ -244,9 +245,9 @@ function parse(
   const checkmate = checkString === '#';
 
   const from: Disambiguation | undefined =
-    file !== undefined && rank !== undefined
-      ? (`${file}${rank}` as Square)
-      : (file ?? rank ?? undefined);
+    file === undefined || rank === undefined
+      ? (file ?? rank ?? undefined)
+      : (`${file}${rank}` as Square);
 
   const sanMove: SAN = {
     capture: isCapture,
