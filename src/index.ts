@@ -121,17 +121,20 @@ function emitError(options: ParseOptions | undefined, message: string): void {
   options?.onError?.({ column: 1, line: 1, message, offset: 0 });
 }
 
+// eslint-disable-next-line unicorn/no-null -- null signals a parse failure (public API)
 function parse(san: string, options?: ParseOptions): SAN | null;
 function parse(
   san: string,
   position: Position,
   options?: ParseOptions,
+  // eslint-disable-next-line unicorn/no-null -- null signals a parse failure (public API)
 ): Move | null;
 function parse(
   san: string,
   // eslint-disable-next-line unicorn/prefer-options-parameter -- implements the public parse() overloads
   positionOrOptions?: ParseOptions | Position,
   options?: ParseOptions,
+  // eslint-disable-next-line unicorn/no-null -- null signals a parse failure (public API)
 ): Move | SAN | null {
   const position =
     positionOrOptions !== undefined && 'turn' in positionOrOptions
