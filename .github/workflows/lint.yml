@@ -6,4 +6,4 @@ on:
 
 jobs:
   lint:
-    uses: echecsjs/.github/.github/workflows/lint.yml@main
+    uses: echecsjs/.github/.github/workflows/lint.yml@fix/setup-node-v7

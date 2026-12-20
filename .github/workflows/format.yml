@@ -6,4 +6,4 @@ on:
 
 jobs:
   format:
-    uses: echecsjs/.github/.github/workflows/format.yml@main
+    uses: echecsjs/.github/.github/workflows/format.yml@fix/setup-node-v7
